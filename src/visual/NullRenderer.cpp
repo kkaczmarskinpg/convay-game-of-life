@@ -1,0 +1,2 @@
+#include "visual/NullRenderer.hpp"
+
