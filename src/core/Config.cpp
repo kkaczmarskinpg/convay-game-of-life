@@ -33,7 +33,7 @@ Config parseArgs(int argc, char** argv) {
         else if (arg == "--delay-ms") config.delayMs = std::stoi(requireValue(i, argc, argv, arg));
         else if (arg == "--csv") config.csvPath = requireValue(i, argc, argv, arg);
         else if (arg == "--headless") { config.headless = true; config.visual = false; }
-        else if (arg == "--visual") { config.visual = true; config.headless = false; }
+        else if (arg == "--visual" || arg == "--gui") { config.visual = true; config.headless = false; }
         else if (arg == "--benchmark") config.benchmark = true;
         else if (arg == "--cuda-block") config.cudaBlockSize = std::stoi(requireValue(i, argc, argv, arg));
         else if (arg == "--help" || arg == "-h") {
@@ -56,5 +56,5 @@ void printUsage(const char* executable) {
         << "  --width N --height N --steps N --threads N\n"
         << "  --random P --seed N --pattern glider|blinker|toad|beacon|pulsar\n"
         << "  --input path --output path --save-every N --render-every N --delay-ms N\n"
-        << "  --headless | --visual --csv path --benchmark\n";
+        << "  --headless | --visual | --gui --csv path --benchmark\n";
 }

@@ -61,7 +61,11 @@ if(ENABLE_CUDA)
         target_sources(gol_core PRIVATE src/engines/CudaEngine.cu)
         set_source_files_properties(src/engines/CudaEngine.cu PROPERTIES LANGUAGE CUDA)
         target_compile_definitions(gol_core PUBLIC HAVE_CUDA=1)
-        set_target_properties(gol_core PROPERTIES CUDA_STANDARD 17 CUDA_STANDARD_REQUIRED ON)
+        set_target_properties(gol_core PROPERTIES
+            CUDA_STANDARD 17
+            CUDA_STANDARD_REQUIRED ON
+            CUDA_ARCHITECTURES native
+        )
     endif()
 endif()
 

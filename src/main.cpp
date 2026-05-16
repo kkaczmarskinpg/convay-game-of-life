@@ -28,13 +28,18 @@ std::unique_ptr<SimulationEngine> createEngine(const std::string& name) {
 }
 
 Board makeInitialBoard(const Config& config) {
+    constexpr double kDefaultRandomProbability = 0.25;
+
     if (!config.inputPath.empty()) {
         return loadBoardText(config.inputPath);
     }
 
     Board board(config.width, config.height);
+    const bool noExplicitSeedState = config.randomProbability < 0.0 && config.pattern.empty();
     if (config.randomProbability >= 0.0) {
         board.randomize(config.randomProbability, config.seed);
+    } else if (noExplicitSeedState) {
+        board.randomize(kDefaultRandomProbability, config.seed);
     }
     if (!config.pattern.empty()) {
         const auto offsetX = config.width > 16 ? config.width / 2 - 6 : 0;
@@ -90,6 +95,10 @@ int main(int argc, char** argv) {
         double lastStepMs = 0.0;
         int generation = 0;
 
+        if (sfml) {
+            renderer->render(current, generation, lastStepMs);
+        }
+
         while (generation < config.steps && renderer->isOpen()) {
             renderer->handleEvents();
             if (sfml && sfml->consumeResetRequest()) {
@@ -99,6 +108,7 @@ int main(int argc, char** argv) {
 
             const bool paused = sfml && sfml->isPaused();
             const bool shouldStep = !paused || (sfml && sfml->consumeStepRequest());
+            bool stepRendered = false;
             if (shouldStep) {
                 Timer stepTimer;
                 engine->step(current, next);
@@ -115,12 +125,18 @@ int main(int argc, char** argv) {
                     if (isRoot) saveBoardPGM(current, framePath(config.outputPath, generation));
                 }
 
+                if (sfml && generation % config.renderEvery == 0) {
+                    syncIfNeeded(*engine, current);
+                    renderer->render(current, generation, lastStepMs);
+                    stepRendered = true;
+                }
+
                 if (sfml && config.delayMs > 0) {
                     std::this_thread::sleep_for(std::chrono::milliseconds(config.delayMs));
                 }
             }
 
-            if (sfml && generation % config.renderEvery == 0) {
+            if (sfml && !stepRendered && generation % config.renderEvery == 0) {
                 syncIfNeeded(*engine, current);
                 renderer->render(current, generation, lastStepMs);
             }

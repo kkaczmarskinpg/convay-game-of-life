@@ -100,6 +100,10 @@ Sterowanie w `pattern_painter`:
 ```
 
 ```bash
+mpirun -np 4 ./build/game_of_life --engine mpi --width 2000 --height 2000 --steps 1000 --random 0.25 --gui --delay-ms 16
+```
+
+```bash
 ./build/game_of_life --engine cuda --width 2000 --height 2000 --steps 1000 --random 0.25 --headless --csv results/cuda.csv --benchmark
 ```
 
@@ -120,10 +124,13 @@ mpirun -np 4 ./build/game_of_life --engine mpi --width 2000 --height 2000 --step
 - `--save-every N`
 - `--render-every N`
 - `--delay-ms N`
-- `--headless` albo `--visual`
+- `--headless` albo `--visual` (alias: `--gui`)
 - `--csv path`
 - `--benchmark`
 - `--cuda-block N`
+
+Jesli nie podasz `--input`, `--pattern` ani `--random`, program startuje od losowej planszy (`--random 0.25`).
+Wymuszenie pustej planszy: `--random 0`.
 
 ## Wejscie i wyjscie
 
