@@ -28,7 +28,7 @@ cmake -S . -B build \
   -DENABLE_SFML=ON
 ```
 
-Test poprawnosci:
+Test poprawnosci (seq vs OpenMP, opcjonalnie MPI/CUDA jesli zbudowane):
 
 ```bash
 ctest --test-dir build --output-on-failure
@@ -169,5 +169,5 @@ src/engines    Sequential, OpenMP, MPI, CUDA
 src/visual     Renderer, NullRenderer, SFMLRenderer
 src/io         loader, writer, CSV
 src/benchmark  Timer
-tests          prosty test zgodnosci seq vs OpenMP
+tests          test zgodnosci seq vs OpenMP, MPI, CUDA (gdy dostepne)
 ```

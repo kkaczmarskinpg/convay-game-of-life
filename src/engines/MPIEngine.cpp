@@ -119,9 +119,7 @@ void MPIEngine::step(Board& current, Board&) {
     }
     localCurrent_.swap(localNext_);
 
-    if (config_.visual || (config_.saveEvery > 0)) {
-        syncBoardToRoot(current);
-    }
+    (void)current;
 #endif
 }
 
